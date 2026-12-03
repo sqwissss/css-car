@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Машинка на CSS</title>
+    <style>
+        body {
+            margin: 0;
+            height: 100vh;
+            position: relative;
+            overflow: hidden;
+            background:
+                radial-gradient(circle at 80% 18%, #ffdf57 0 42px, transparent 43px),
+                linear-gradient(to top, #41464d 0 120px, #75b957 120px 190px, #bce7ff 190px);
+        }
+
+        /* Разметка дороги */
+        body::before {
+            content: "";
+            position: absolute;
+            bottom: 30px;
+            width: 100%;
+            height: 5px;
+            background: repeating-linear-gradient(to right, white 0 40px, transparent 40px 80px);
+        }
+
+        /* Кузов машины */
+        .car {
+            position: absolute;
+            bottom: 75px;
+            width: 200px;
+            height: 55px;
+            border-radius: 20px 30px 12px 12px;
+            background: linear-gradient(to right, #a71928 0 8px, #e53935 8px 190px, #ffdb77 190px);
+            animation: drive 4s ease-out forwards;
+        }
+
+        /* Крыша и окна */
+        .roof {
+            position: absolute;
+            top: -40px;
+            left: 36px;
+            width: 115px;
+            height: 40px;
+            box-sizing: border-box;
+            border: 6px solid #e53935;
+            border-bottom: none;
+            border-radius: 28px 30px 0 0;
+            background: linear-gradient(to right, #cceeff 0 48%, #e53935 48% 54%, #cceeff 54%);
+        }
+
+        /* Колеса */
+        .car::before,
+        .car::after {
+            content: "";
+            position: absolute;
+            bottom: -17px;
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            background: radial-gradient(circle, #777 0 5px, #bfc5ca 6px 11px, #222 12px);
+        }
+
+        .car::before {
+            left: 24px;
+        }
+
+        .car::after {
+            right: 24px;
+        }
+
+        /* Движение слева направо */
+        @keyframes drive {
+            from {
+                left: -200px;
+            }
+            to {
+                left: calc(100% - 250px);
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="car">
+        <div class="roof"></div>
+    </div>
+</body>
+</html>
